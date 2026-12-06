@@ -37,7 +37,7 @@ jobs:
       - name: Get the data
         run: |
           python scripts/download_data.py
-          # Course stand-in for "the latest batch from the plant": rebuild it if it isn't committed.
+          # Course stand-in for "the latest batch from the factory": rebuild it if it isn't committed.
           if [ ! -f "$BATCH" ]; then python scripts/simulate_next_quarter.py; fi
 
       - name: Check drift

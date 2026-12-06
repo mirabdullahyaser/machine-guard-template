@@ -43,7 +43,7 @@ Some files below are **fill-in versions** with `# TODO` steps: you complete them
 | `machine_guard/export_model.py` | 3 | Copies the `champion` model from MLflow into `models/` |
 | `models/` | 3 | The exported model and its ID card (`model_meta.json`). Committed, so Docker, Render, CI and Kubernetes can use it |
 | `app/` | 3 | The FastAPI service: `/health`, `/predict`, API key check, input validation, JSON and SQLite logs |
-| `Dockerfile`, `.dockerignore`, `requirements-serve.txt` | 3 | The serving image (the Dockerfile has two planted mistakes, fixed in the Docker lab) |
+| `Dockerfile`, `.dockerignore`, `requirements-serve.txt` | 3 | The serving image (the Dockerfile has two deliberate mistakes, fixed in the Docker lab) |
 | `streamlit_app/` | 3 | The web page that calls the API |
 | `k8s/` | 3 | Kubernetes manifests for the kind cluster (`k8s/kind/` holds the cluster config) |
 | `scripts/check_kind.sh` | 3 | Quick check that a Kubernetes test cluster starts |

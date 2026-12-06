@@ -34,7 +34,7 @@ Rule of thumb: if machines could break down without warning because of us, it is
 
 1. Open the issue. Note **which columns** drifted and their scores.
 2. Download the HTML report from the workflow run (artifact `drift-report`) and look at the drifted columns' distributions. Is it a shift (all values moved), a stretch, or a new cluster?
-3. Ask the plant: did anything change? New supplier, sensor recalibration, new product type, a new line? `TODO: who to ask`.
+3. Ask the factory: did anything change? New supplier, sensor recalibration, new product type, a new line? `TODO: who to ask`.
 4. Check data validation: `python -m machine_guard.validate <batch.csv>`. Impossible values are a data bug, not drift: fix the feed, don't retrain.
 5. If labels for the new period exist, measure the champion on them (`python -m machine_guard.quality_gate --batch <labelled batch.csv>`, which grades on every row of the batch). Recall below 0.75 means the model is now missing breakdowns: treat it as **SEV1**.
 6. Decide and write the decision in the issue:

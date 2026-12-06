@@ -37,7 +37,7 @@ A model card is a one-page fact sheet for a model: what it is for, how good it i
 
 - `TODO: what kind of failure does it miss most?`
 - Drift: a sensor change or a new tool supplier changes the inputs. The weekly drift alert watches for this (`docs/runbook.md`, 3.1).
-- The data is synthetic (a published benchmark), not from your plant. Re-validate on real data before relying on it.
+- The data is synthetic (a published benchmark), not from your factory. Re-validate on real data before relying on it.
 - `TODO: anything else`
 
 ## Explainability

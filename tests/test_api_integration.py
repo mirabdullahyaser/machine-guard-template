@@ -9,11 +9,12 @@ Then run:
 Settings come from environment variables:
     API_URL         default http://localhost:8000 (set it to your Render URL to test the live service)
     API_KEY         the key the API was started with (required)
-    PREDICTION_LOG  default logs/predictions.db; the log test is skipped if this file isn't local
+    PREDICTION_LOG  default logs/predictions.db; the log test only runs against a local API
 """
 import os
 import sqlite3
 from pathlib import Path
+from urllib.parse import urlparse
 
 import httpx
 import pytest
@@ -23,6 +24,8 @@ pytestmark = pytest.mark.integration
 API_URL = os.getenv("API_URL", "http://localhost:8000").rstrip("/")
 API_KEY = os.getenv("API_KEY", "")
 PREDICTION_LOG = Path(os.getenv("PREDICTION_LOG", "logs/predictions.db"))
+# A remote API (Render) writes its log on its own server, so this machine's log file never changes.
+API_IS_LOCAL = urlparse(API_URL).hostname in ("localhost", "127.0.0.1")
 
 
 @pytest.fixture(scope="module")
@@ -78,8 +81,10 @@ def test_unknown_type_is_rejected(api, healthy_run):
 
 
 def test_prediction_is_logged(api, healthy_run):
+    if not API_IS_LOCAL:
+        pytest.skip(f"{API_URL} keeps its prediction log on its own server")
     if not PREDICTION_LOG.exists():
-        pytest.skip(f"{PREDICTION_LOG} is not on this machine (remote API?)")
+        pytest.skip(f"{PREDICTION_LOG} is not on this machine")
 
     def count():
         with sqlite3.connect(PREDICTION_LOG) as con:

@@ -1,4 +1,4 @@
-"""Unit tests for the Pandera schema: good data passes, each planted problem is caught."""
+"""Unit tests for the Pandera schema: good data passes, each deliberate problem is caught."""
 import numpy as np
 import pandas as pd
 import pandera as pa

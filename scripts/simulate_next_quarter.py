@@ -4,12 +4,12 @@ Usage (from the repo root):
     python scripts/simulate_next_quarter.py
 
 Writes:
-    data/incoming/next_quarter.csv  2,000 runs from "next quarter". Two things changed in the plant:
+    data/incoming/next_quarter.csv  2,000 runs from "next quarter". Two things changed in the factory:
         1. A new tool supplier: the new tools last longer, so the tool-wear clock reads about 40% higher
            before the same amount of real wear (the link between tool_wear_min and failure has moved).
         2. The process temperature sensor was recalibrated and now reads 2.5 K higher.
        Every value is still inside VALID_RANGES, so data validation passes. Only a drift check notices.
-    data/incoming/messy_batch.csv   500 runs with planted problems for the validation lab:
+    data/incoming/messy_batch.csv   500 runs with deliberate problems for the validation lab:
         - one production line (150 runs) sends air temperature in Celsius instead of kelvin;
         - 25 torque readings and 15 tool-wear readings are missing.
 
