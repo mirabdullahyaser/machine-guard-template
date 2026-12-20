@@ -1,4 +1,4 @@
-# Serving image only: what the API needs at run time, nothing else (no MLflow, Jupyter or matplotlib).
+# Serving image only: what the API needs at run time, nothing else (no MLflow, Jupyter or plotting libraries).
 # Same versions as requirements.txt, so the model behaves exactly as it did in training.
 fastapi==0.115.4
 uvicorn[standard]==0.32.0
